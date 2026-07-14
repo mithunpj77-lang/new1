@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Good Morning, Angel Paws 🐾</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Trebuchet MS', sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#fff8e7,#ffeef5);
+    overflow:hidden;
+
+}
+
+
+/* Main Card */
+
+.card{
+
+    width:90%;
+    max-width:700px;
+    background:white;
+    padding:30px;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+    border:4px solid #ffd166;
+    position:relative;
+    overflow:hidden;
+
+}
+
+
+
+.card h1{
+
+    font-size:42px;
+    color:#ff8c69;
+    margin-bottom:25px;
+    position:relative;
+    z-index:2;
+
+}
+
+
+/* Cat Image */
+
+.photo{
+
+    width:100%;
+    border-radius:25px;
+    border:5px solid #ffe29a;
+    position:relative;
+    z-index:2;
+
+}
+
+
+
+/* Cat Names */
+
+.names{
+
+    margin-top:20px;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    position:relative;
+    z-index:2;
+
+}
+
+
+.name-box{
+
+    background:#fff3cd;
+    padding:10px 20px;
+    border-radius:25px;
+    font-size:20px;
+    color:#555;
+
+}
+
+
+
+/* Tap Button */
+
+button{
+
+    margin-top:25px;
+    background:#ff8c69;
+    color:white;
+    border:none;
+    padding:14px 32px;
+    border-radius:40px;
+    font-size:20px;
+    cursor:pointer;
+    position:relative;
+    z-index:2;
+    transition:.3s;
+
+}
+
+
+button:hover{
+
+    transform:scale(1.08);
+
+}
+
+
+
+/* Hidden Message */
+
+.secret{
+
+    display:none;
+    margin-top:20px;
+    font-size:32px;
+    font-weight:bold;
+    color:#ff5c8a;
+    position:relative;
+    z-index:2;
+    animation:show .7s;
+
+}
+
+
+@keyframes show{
+
+    from{
+
+        opacity:0;
+        transform:scale(.5);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:scale(1);
+
+    }
+
+}
+
+
+
+/* Floating Paws */
+
+.paw{
+
+    position:absolute;
+    bottom:-50px;
+    font-size:30px;
+    opacity:.25;
+    animation:float linear infinite;
+    z-index:1;
+
+}
+
+
+@keyframes float{
+
+    0%{
+
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+
+    }
+
+    20%{
+
+        opacity:.35;
+
+    }
+
+    100%{
+
+        transform:translateY(-750px) rotate(360deg);
+        opacity:0;
+
+    }
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="card">
+
+
+<h1>
+☀️ Good Morning, Angel Paws 🐾
+</h1>
+
+
+
+<img src="cats.jpg" class="photo">
+
+
+
+<div class="names">
+
+<div class="name-box">
+🧡 Penny
+</div>
+
+
+<div class="name-box">
+🤍🧡 Kiki
+</div>
+
+
+<div class="name-box">
+🩶 Sheldon
+</div>
+
+</div>
+
+
+
+<button onclick="showMessage()">
+
+🐾 Tap Me
+
+</button>
+
+
+
+<div class="secret" id="secret">
+
+💖 You are so pretty 💖
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+
+function showMessage(){
+
+    document.getElementById("secret").style.display="block";
+
+}
+
+
+
+function createPaw(){
+
+    let card=document.querySelector(".card");
+
+    let paw=document.createElement("div");
+
+    paw.className="paw";
+
+    paw.innerHTML="🐾";
+
+
+    paw.style.left=Math.random()*90+"%";
+
+    paw.style.fontSize=(20+Math.random()*25)+"px";
+
+    paw.style.animationDuration=(6+Math.random()*5)+"s";
+
+
+    card.appendChild(paw);
+
+
+    setTimeout(()=>{
+
+        paw.remove();
+
+    },10000);
+
+}
+
+
+
+setInterval(createPaw,700);
+
+
+
+for(let i=0;i<15;i++){
+
+    setTimeout(createPaw,i*300);
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
